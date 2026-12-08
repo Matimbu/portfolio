@@ -615,7 +615,7 @@ p { text-wrap: pretty; }
     radial-gradient(closest-side at 50% 55%, color-mix(in srgb, var(--aurora-teal) 22%, transparent), transparent),
     var(--surface);
 }
-.media-rush img { width: 24%; }
+.media-rush img { width: 27%; }
 
 /* Aurora fill for a project with no screenshots */
 .media-aurora {
