@@ -28,7 +28,7 @@
   <!-- Icons: Phosphor (regular weight), pinned to an exact version -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
 
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 
   <script>
     /* Runs before the page paints, so there's no flash of the wrong theme.
@@ -292,12 +292,17 @@
         <h2 class="section-title" data-reveal>Certifications</h2>
         <ol class="certs">
           <li data-reveal>
-            <a class="cert glass" href="certificate_aws-cloud-foundations.pdf" target="_blank" rel="noopener">
+            <!-- Two links in one card: the title's link covers the whole card
+                 (the PDF), and the Credly pill sits on top of it. -->
+            <div class="cert cert-multi glass">
               <span class="cert-logo"><img src="images/logos/aws.png" width="128" height="128" alt=""></span>
-              <span class="cert-title">AWS Academy Graduate: Cloud Foundations</span>
+              <a class="cert-title cert-main" href="certificate_aws-cloud-foundations.pdf" target="_blank" rel="noopener">AWS Academy Graduate: Cloud Foundations</a>
               <span class="cert-sub">AWS Academy, 20 course hours</span>
-              <span class="cert-side">Dec 8, 2026 <i class="ph ph-arrow-up-right cert-arrow" aria-hidden="true"></i></span>
-            </a>
+              <span class="cert-side">
+                <a class="cert-badge" href="https://www.credly.com/go/FNABxXuI" target="_blank" rel="noopener"><i class="ph ph-seal-check" aria-hidden="true"></i> Credly badge</a>
+                Dec 8, 2026 <i class="ph ph-arrow-up-right cert-arrow" aria-hidden="true"></i>
+              </span>
+            </div>
           </li>
           <li data-reveal style="--d: 1">
             <a class="cert glass" href="certificate_ai-career-readiness.png" target="_blank" rel="noopener">

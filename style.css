@@ -857,6 +857,40 @@ p { text-wrap: pretty; }
 }
 .cert-arrow { font-size: 1.15rem; transition: color 150ms ease; }
 
+/* A card with two links (certificate + verified badge). The title's link
+   stretches over the whole card; the badge pill sits above it. */
+.cert-multi { position: relative; }
+.cert-main { color: inherit; }
+.cert-main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.cert-main:focus-visible { outline: none; }
+.cert-main:focus-visible::after {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+.cert-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background-color 150ms ease;
+}
+.cert-badge i { font-size: 1.05em; }
+@media (hover: hover) {
+  .cert-badge:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+}
+
 @media (max-width: 599px) {
   .cert { grid-template-columns: auto 1fr; }
   .cert-side { grid-column: 2; grid-row: auto; }
