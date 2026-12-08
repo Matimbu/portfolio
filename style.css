@@ -1081,20 +1081,6 @@ p { text-wrap: pretty; }
   opacity: calc(1 - var(--hero-p, 0) * 0.85);
 }
 
-/* Reading progress: a thin aurora line along the top edge */
-.progress {
-  position: fixed;
-  z-index: 50;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  pointer-events: none;
-  transform-origin: 0 50%;
-  transform: scaleX(var(--progress, 0));
-  background: linear-gradient(90deg, var(--aurora-blue), var(--aurora-teal), var(--aurora-green));
-}
-
 /* The nav lifts a little once the page has scrolled */
 .topbar .nav { transition: box-shadow 400ms var(--ease-out), background-color 400ms ease; }
 .scrolled .topbar .nav {
@@ -1166,7 +1152,6 @@ p { text-wrap: pretty; }
   .cert:hover { transform: none; }
   .hero-visual .shot,
   .hero-copy { translate: none; opacity: 1; }
-  .progress { display: none; }
 }
 
 

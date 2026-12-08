@@ -219,7 +219,7 @@ if (!reduceMotion.matches) {
 
 
 /* 3c. Scroll-linked touches ---------------------------------------------- */
-// One frame-synced handler drives the reading bar, the hero parallax and
+// One frame-synced handler drives the hero parallax and
 // the nav's lifted state, writing only CSS variables (no layout work).
 
 const hero = document.getElementById("hero");
@@ -228,7 +228,6 @@ let scrollQueued = false;
 function onScrollFrame() {
   scrollQueued = false;
   const y = scrollY;
-  root.style.setProperty("--progress", (y / Math.max(1, maxScroll())).toFixed(4));
   root.classList.toggle("scrolled", y > 24);
   if (!reduceMotion.matches) {
     const p = Math.min(1, Math.max(0, y / hero.offsetHeight));
