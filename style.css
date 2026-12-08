@@ -615,13 +615,13 @@ p { text-wrap: pretty; }
     radial-gradient(closest-side at 50% 55%, color-mix(in srgb, var(--aurora-teal) 22%, transparent), transparent),
     var(--surface);
 }
-.media-rush { gap: 6%; padding: 4% 6%; }
+.media-rush { gap: 4%; padding: 4% 5%; }
 
 /* Phone frames around the card's preview screens: a dark bezel, a small
    speaker notch and a side button */
 .media-rush .phone {
   position: relative;
-  width: 28%;
+  width: 25%;
   padding: 4px;
   border-radius: 18px;
   background: #0b0b0f;
