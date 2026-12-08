@@ -26,6 +26,8 @@
   /* Everyday motion: quick start, soft landing (Emil Kowalski style) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Scroll reveals: long, silky settle */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Cobalt: the one accent colour, used for every action on the page */
   --accent: #2563eb;
@@ -1043,8 +1045,61 @@ p { text-wrap: pretty; }
    The "backwards" fill hands control back to hover effects afterwards. */
 .reveal-ready [data-reveal]:not(.is-in) { opacity: 0; }
 .reveal-ready [data-reveal].is-in {
-  animation: rise 700ms var(--ease-out) backwards;
-  animation-delay: calc(var(--d, 0) * 80ms);
+  animation: reveal 1100ms var(--ease-expo) backwards;
+  animation-delay: calc(var(--d, 0) * 110ms);
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(36px) scale(0.985); filter: blur(10px); }
+  60% { filter: blur(0); }
+}
+
+/* Section titles wipe up out of a mask instead of fading */
+.reveal-ready .section-title[data-reveal].is-in {
+  animation: title-wipe 1200ms var(--ease-expo) backwards;
+}
+@keyframes title-wipe {
+  from { opacity: 0; transform: translateY(0.45em); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(-20% -5% -20% -5%); }
+}
+
+/* Project pictures settle from a slight zoom while their card rises */
+.reveal-ready .card[data-reveal] .card-media > img,
+.reveal-ready .card[data-reveal] .card-media > * {
+  transition: transform 1600ms var(--ease-expo);
+  transition-delay: calc(var(--d, 0) * 110ms + 80ms);
+}
+.reveal-ready .card[data-reveal]:not(.is-in) .card-media > * { transform: scale(1.12); }
+
+/* Hero parallax: main.js sets --hero-p from 0 (top) to 1 (hero scrolled away).
+   "translate" stacks with each shot's own rotate transform. */
+.hero-visual .shot { translate: 0 calc(var(--hero-p, 0) * var(--depth, 0) * 1px); }
+.shot-main { --depth: -60; }
+.shot-kiosk { --depth: -140; }
+.shot-phone { --depth: -210; }
+.hero-copy {
+  translate: 0 calc(var(--hero-p, 0) * 70px);
+  opacity: calc(1 - var(--hero-p, 0) * 0.85);
+}
+
+/* Reading progress: a thin aurora line along the top edge */
+.progress {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  background: linear-gradient(90deg, var(--aurora-blue), var(--aurora-teal), var(--aurora-green));
+}
+
+/* The nav lifts a little once the page has scrolled */
+.topbar .nav { transition: box-shadow 400ms var(--ease-out), background-color 400ms ease; }
+.scrolled .topbar .nav {
+  background-color: var(--glass-strong);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 10px 40px rgba(15, 23, 42, 0.14);
 }
 
 /* Expressive moment 3: a band of light sweeps across when the theme
@@ -1109,6 +1164,9 @@ p { text-wrap: pretty; }
   }
   .card:hover,
   .cert:hover { transform: none; }
+  .hero-visual .shot,
+  .hero-copy { translate: none; opacity: 1; }
+  .progress { display: none; }
 }
 
 

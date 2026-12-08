@@ -130,6 +130,119 @@ if ("IntersectionObserver" in window && !reduceMotion.matches) {
 }
 
 
+/* 3b. Smooth, weighted scrolling ------------------------------------------- */
+// The wheel no longer jumps the page in steps: each wheel tick moves a
+// target, and every frame the page glides a fraction of the way there.
+// Only for mouse/trackpad users who allow motion. Touch, keyboard and the
+// scrollbar keep the browser's own scrolling; we just stay in sync with it.
+
+const smooth = { current: scrollY, target: scrollY, running: false, ours: false, last: 0 };
+const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
+
+// Does the wheel event belong to something that scrolls on its own?
+function scrollsItself(element, deltaY) {
+  for (let el = element; el && el !== document.body; el = el.parentElement) {
+    if (el.tagName === "DIALOG") return true;
+    const style = getComputedStyle(el);
+    if (!/(auto|scroll)/.test(style.overflowY)) continue;
+    if (el.scrollHeight <= el.clientHeight) continue;
+    const atTop = el.scrollTop <= 0;
+    const atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+    if ((deltaY < 0 && !atTop) || (deltaY > 0 && !atEnd)) return true;
+  }
+  return false;
+}
+
+function glide(now) {
+  const distance = smooth.target - smooth.current;
+  // Close 10% of the gap per 60Hz frame, scaled so 120Hz screens feel the same
+  const frames = smooth.last ? Math.min(4, (now - smooth.last) / 16.67) : 1;
+  smooth.last = now;
+  smooth.current += distance * (1 - Math.pow(0.9, frames));
+  if (Math.abs(distance) < 0.5) smooth.current = smooth.target;
+  smooth.ours = true;
+  scrollTo(0, smooth.current);
+  if (smooth.current !== smooth.target) requestAnimationFrame(glide);
+  else { smooth.running = false; smooth.last = 0; }
+}
+
+function glideTo(y) {
+  smooth.target = Math.max(0, Math.min(y, maxScroll()));
+  if (!smooth.running) {
+    smooth.running = true;
+    smooth.current = scrollY;
+    requestAnimationFrame(glide);
+  }
+}
+
+const smoothScrolling = finePointer.matches && !reduceMotion.matches;
+
+if (smoothScrolling) {
+  addEventListener("wheel", (event) => {
+    if (event.ctrlKey || event.defaultPrevented) return; // pinch zoom
+    if (document.querySelector("dialog[open]")) return;
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (scrollsItself(event.target, event.deltaY)) return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
+    glideTo((smooth.running ? smooth.target : scrollY) + event.deltaY * unit);
+  }, { passive: false });
+
+  // Keyboard, scrollbar or find-in-page moved the page: adopt that position
+  addEventListener("scroll", () => {
+    if (smooth.ours) { smooth.ours = false; return; }
+    if (!smooth.running) smooth.current = smooth.target = scrollY;
+  }, { passive: true });
+
+  // Pressing a key mid-glide hands control back to the browser
+  addEventListener("keydown", () => { smooth.target = smooth.current = scrollY; }, { passive: true });
+}
+
+// In-page links (nav, "View work") glide to their section on any device
+if (!reduceMotion.matches) {
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const id = link.getAttribute("href").slice(1);
+      const section = id && document.getElementById(id);
+      if (!section) return;
+      event.preventDefault();
+      const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      const y = id === "hero" ? 0 : section.getBoundingClientRect().top + scrollY - offset;
+      if (smoothScrolling) glideTo(y);
+      else scrollTo({ top: y, behavior: "smooth" });
+      history.pushState(null, "", `#${id}`);
+      section.setAttribute("tabindex", "-1");
+      section.focus({ preventScroll: true });
+    });
+  });
+}
+
+
+/* 3c. Scroll-linked touches ---------------------------------------------- */
+// One frame-synced handler drives the reading bar, the hero parallax and
+// the nav's lifted state, writing only CSS variables (no layout work).
+
+const hero = document.getElementById("hero");
+let scrollQueued = false;
+
+function onScrollFrame() {
+  scrollQueued = false;
+  const y = scrollY;
+  root.style.setProperty("--progress", (y / Math.max(1, maxScroll())).toFixed(4));
+  root.classList.toggle("scrolled", y > 24);
+  if (!reduceMotion.matches) {
+    const p = Math.min(1, Math.max(0, y / hero.offsetHeight));
+    hero.style.setProperty("--hero-p", p.toFixed(4));
+  }
+}
+
+addEventListener("scroll", () => {
+  if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScrollFrame); }
+}, { passive: true });
+addEventListener("resize", onScrollFrame, { passive: true });
+onScrollFrame();
+
+
 /* 4. Highlight the current section in the nav -------------------------------- */
 // Watches a thin band across the middle of the screen. Whichever section
 // is in that band gets its nav link marked as current.
