@@ -615,7 +615,51 @@ p { text-wrap: pretty; }
     radial-gradient(closest-side at 50% 55%, color-mix(in srgb, var(--aurora-teal) 22%, transparent), transparent),
     var(--surface);
 }
-.media-rush img { width: 27%; }
+.media-rush { gap: 6%; padding: 4% 6%; }
+
+/* Phone frames around the card's preview screens: a dark bezel, a small
+   speaker notch and a side button */
+.media-rush .phone {
+  position: relative;
+  width: 28%;
+  padding: 4px;
+  border-radius: 18px;
+  background: #0b0b0f;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 14px 30px rgba(15, 23, 42, 0.32);
+}
+.media-rush .phone:nth-child(2) { transform: translateY(-6%); }
+.media-rush .phone img {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: none;
+  transform: none;
+}
+.media-rush .phone::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 50%;
+  width: 28%;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: #0b0b0f;
+  transform: translateX(-50%);
+}
+.media-rush .phone::after {
+  content: "";
+  position: absolute;
+  top: 22%;
+  right: -3px;
+  width: 3px;
+  height: 12%;
+  border-radius: 0 2px 2px 0;
+  background: #26262c;
+}
 
 /* Aurora fill for a project with no screenshots */
 .media-aurora {
