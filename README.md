@@ -10,7 +10,7 @@ Glass panels over soft colour glows, light and dark themes, and case studies for
 
 - **Hero**: who I am, what I build, and screenshots of real work
 - **About**: background as a BSIT student at STI College Malolos, plus my stack. Core: C#, .NET, WinForms, Java, HTML/CSS/JS, Node.js, SQL/SQLite, Bootstrap. Familiar with: Next.js, Socket.IO, PostgreSQL, Git, Unity 3D, SAP S/4HANA, Figma
-- **Work**, newest first: CampusQue (in development), [Motorparts Inventory](https://github.com/Matimbu/motorparts-inventory), [Off the Clock](https://github.com/Matimbu/raywelfrancismartin), Malolos Rush (group capstone), [The Hive Kiosk](https://github.com/Matimbu/kiosk-TheHive) (group project, kiosk by me), and the Cheesy Potato Balls poster. Each opens a case study.
+- **Work**, newest first: CampusQue (in development), [Motorparts Inventory](https://github.com/Matimbu/motorparts-inventory), [Off the Clock](https://github.com/Matimbu/raywelfrancismartin), Malolos Rush (finished group capstone), [The Hive Kiosk](https://github.com/Matimbu/kiosk-TheHive) (group project, kiosk by me), and the Cheesy Potato Balls poster. Each opens a case study.
 - **Certifications**: AWS Academy Cloud Foundations, AI Career Readiness (ASEAN Foundation), SAP S/4HANA, Oracle Academy Java Fundamentals
 - **Affiliations**: STI College Malolos, SAP University Alliances, Oracle Academy
 - **Contact**: email, LinkedIn, GitHub, Instagram, Discord, my <a href="https://matimbu.github.io/raywelfrancismartin/" target="_blank">personal site</a>, and a message form

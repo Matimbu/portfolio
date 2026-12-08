@@ -609,7 +609,15 @@ p { text-wrap: pretty; }
 }
 .media-kiosk img:nth-child(2) { transform: translateY(-6%); }
 
-/* Malolos Rush has no public screenshots yet, so its cell is pure aurora */
+/* Malolos Rush: the same layout with taller phone screens */
+.media-rush {
+  background:
+    radial-gradient(closest-side at 50% 55%, color-mix(in srgb, var(--aurora-teal) 22%, transparent), transparent),
+    var(--surface);
+}
+.media-rush img { width: 24%; }
+
+/* Aurora fill for a project with no screenshots */
 .media-aurora {
   background:
     radial-gradient(closest-side at 25% 30%, color-mix(in srgb, var(--aurora-teal) 85%, transparent), transparent),
