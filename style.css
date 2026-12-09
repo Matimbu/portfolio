@@ -501,10 +501,39 @@ p { text-wrap: pretty; }
 }
 .about-cols p { break-inside: avoid; margin-bottom: 1rem; }
 
+/* At a glance: the hiring facts in one glass strip */
+.glance {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 1.15rem clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--radius-card);
+}
+@media (min-width: 640px) { .glance { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .glance { grid-template-columns: repeat(5, auto); justify-content: space-between; } }
+.glance dt {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-3);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.glance dt i { color: var(--accent-text); font-size: 1.05rem; }
+.glance dd {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
 .stack {
   display: grid;
   gap: 1.75rem;
-  margin-top: 2.5rem;
+  margin-top: 1.25rem;
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: var(--radius-card);
 }
