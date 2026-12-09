@@ -892,6 +892,37 @@ p { text-wrap: pretty; }
 }
 
 
+/* Case study numbers: a row of big figures under the lead */
+.case-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--line);
+}
+@media (min-width: 560px) { .case-stats { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 860px) { .case-stats { grid-template-columns: repeat(6, 1fr); } }
+.case-stats div {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+}
+.case-stats dd {
+  order: -1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.case-stats dt { margin-top: 0.2rem; color: var(--text-3); font-size: 0.82rem; }
+
+
 /* 10. Certifications ------------------------------------------------------- */
 
 .certs { display: grid; gap: 0.75rem; }
