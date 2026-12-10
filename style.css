@@ -500,6 +500,7 @@ p { text-wrap: pretty; }
   column-gap: 3rem;
 }
 .about-cols p { break-inside: avoid; margin-bottom: 1rem; }
+.about-cols .beyond strong { color: var(--text); font-weight: 600; }
 
 /* At a glance: the hiring facts in one glass strip */
 .glance {
