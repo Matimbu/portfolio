@@ -385,5 +385,15 @@ form.addEventListener("submit", async (event) => {
 });
 
 
-/* 8. Footer year ----------------------------------------------------------------- */
+/* 8. Footer year and last updated ------------------------------------------------- */
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// GitHub Pages sends the date the page was last published. Show that,
+// so the date stays current without editing it by hand. The date written
+// in the HTML is the fallback if the browser can't tell.
+const updated = document.getElementById("updated");
+const published = new Date(document.lastModified);
+if (!Number.isNaN(published.getTime()) && published.getFullYear() >= 2026) {
+  updated.dateTime = published.toISOString().slice(0, 10);
+  updated.textContent = published.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+}

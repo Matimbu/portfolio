@@ -512,7 +512,7 @@ p { text-wrap: pretty; }
   border-radius: var(--radius-card);
 }
 @media (min-width: 640px) { .glance { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 1024px) { .glance { grid-template-columns: repeat(5, auto); justify-content: space-between; } }
+@media (min-width: 1100px) { .glance { grid-template-columns: repeat(6, auto); justify-content: space-between; } }
 .glance dt {
   display: flex;
   align-items: center;
